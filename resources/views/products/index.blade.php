@@ -229,6 +229,10 @@
     </a>
 </div>
 
+<input type="search" id="cariBarang" placeholder="Cari nama atau kode barang..."
+       style="width:100%;padding:11px;border:1px solid #f3e3eb;border-radius:9px;margin-bottom:8px">
+<p id="infoCari" style="font-size:12px;margin-bottom:8px"></p>
+
 <div class="table-card">
 
     <div class="table-wrapper">
@@ -321,5 +325,62 @@
     </div>
 
 </div>
+
+<script>
+(() => {
+    const input = document.getElementById('cariBarang');
+    const info = document.getElementById('infoCari');
+    const tbody = document.querySelector('.product-table tbody');
+    const awal = tbody.innerHTML;
+    let timer, urutan = 0;
+
+    const aman = (v) => String(v ?? '-').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const rupiah = (v) => 'Rp ' + Math.round(v).toLocaleString('id-ID');
+
+    async function cari(kata) {
+        const nomor = ++urutan;
+        if (!kata) { tbody.innerHTML = awal; info.textContent = ''; return; }
+        info.textContent = 'Memuat...';
+        try {
+            const res = await fetch('/api/products?search=' + encodeURIComponent(kata), {
+                headers: { Accept: 'application/json' },
+            });
+            if (!res.ok) throw new Error(res.status);
+            const { data } = await res.json();
+            if (nomor !== urutan) return;
+            info.textContent = data.length ? data.length + ' barang ditemukan' : 'Barang tidak ditemukan.';
+            tbody.innerHTML = data.map((p, i) => `<tr>
+                <td>${i + 1}</td><td class="product-code">${aman(p.code)}</td>
+                <td class="product-name">${aman(p.name)}</td>
+                <td>${aman(p.category?.name)}</td><td>${aman(p.location?.name)}</td>
+                <td>${aman(p.size)}</td><td>${aman(p.color)}</td>
+                <td>${rupiah(p.purchase_price)}</td><td>${rupiah(p.selling_price)}</td>
+                <td><span class="stock-badge">${aman(p.stock)}</span></td>
+                <td><a href="/products/${p.id}/edit" class="btn-edit">Edit</a>
+                    <button type="button" class="btn-delete" data-hapus="${Number(p.id)}">Hapus</button></td></tr>`).join('');
+        } catch (e) {
+            if (nomor === urutan) info.textContent = 'Gagal memuat data. Coba login ulang.';
+        }
+    }
+
+    tbody.addEventListener('click', async (event) => {
+        const id = event.target.dataset?.hapus;
+        if (!id || !confirm('Yakin ingin menghapus barang ini?')) return;
+        const xsrf = decodeURIComponent(document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1] ?? '');
+        const res = await fetch('/api/products/' + id, {
+            method: 'DELETE',
+            headers: { Accept: 'application/json', 'X-XSRF-TOKEN': xsrf },
+        });
+        const hasil = await res.json();
+        alert(hasil.message);
+        if (res.ok) window.location.reload();
+    });
+
+    input.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => cari(input.value.trim()), 300);
+    });
+})();
+</script>
 
 @endsection

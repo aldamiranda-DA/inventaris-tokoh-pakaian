@@ -325,4 +325,49 @@
     </form>
 </div>
 
+<script>
+(() => {
+    const form = document.querySelector('form[action="{{ route('products.store') }}"]');
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const tombol = form.querySelector('[type="submit"]');
+        form.querySelectorAll('.pesan-galat').forEach((el) => el.remove());
+        tombol.disabled = true;
+
+        const data = Object.fromEntries(new FormData(form));
+        delete data._token;
+        const xsrf = decodeURIComponent(document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1] ?? '');
+
+        try {
+            const res = await fetch('/api/products', {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf },
+                body: JSON.stringify(data),
+            });
+            const hasil = await res.json();
+
+            if (res.status === 201) {
+                alert(hasil.message);
+                window.location.href = "{{ route('products.index') }}";
+                return;
+            }
+            if (res.status !== 422) return alert(hasil.message || 'Gagal menyimpan.');
+
+            for (const [nama, pesan] of Object.entries(hasil.errors)) {
+                const small = document.createElement('small');
+                small.className = 'pesan-galat';
+                small.style.color = '#bd526d';
+                small.textContent = pesan[0];
+                form.elements[nama]?.after(small);
+            }
+        } catch (e) {
+            alert('Tidak dapat terhubung ke server.');
+        } finally {
+            tombol.disabled = false;
+        }
+    });
+})();
+</script>
+
 @endsection

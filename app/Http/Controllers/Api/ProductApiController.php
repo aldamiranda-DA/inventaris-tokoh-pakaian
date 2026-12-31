@@ -10,9 +10,14 @@ use Illuminate\Validation\Rule;
 class ProductApiController extends Controller
 {
     // GET: Menampilkan semua barang
-    public function index()
+    public function index(Request $request)
     {
+        $search = $request->query('search');
+
         $products = Product::with(['category', 'location'])
+            ->when($search, fn ($query) => $query->where(fn ($q) => $q
+                ->where('name', 'like', "%{$search}%")
+                ->orWhere('code', 'like', "%{$search}%")))
             ->latest()
             ->get();
 
@@ -118,6 +123,13 @@ class ProductApiController extends Controller
                 'success' => false,
                 'message' => 'Barang tidak ditemukan'
             ], 404);
+        }
+
+        if ($product->stockMovements()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Barang memiliki riwayat transaksi, tidak dapat dihapus'
+            ], 409);
         }
 
         $product->delete();

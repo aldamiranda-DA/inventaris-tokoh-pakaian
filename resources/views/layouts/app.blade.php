@@ -1,85 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Inventaris Toko Pakaian')</title>
+
+    <title>@yield('title', 'Fashion Inventory')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --navy: #253653;
+            --navy-light: #40516e;
+            --pink: #d98eaa;
+            --pink-dark: #bd6f91;
+            --pink-soft: #f8e9ef;
+            --ivory: #fbf8f5;
+            --white: #ffffff;
+            --text: #34415a;
+            --muted: #969baa;
+            --border: #f0e5e9;
+            --shadow: 0 12px 35px rgba(37, 54, 83, .055);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --navy: #172b4d;
-            --pink: #e985ad;
-            --pink-dark: #d96898;
-            --pink-light: #fff0f6;
-            --background: #fbf7fa;
-            --text: #293750;
-            --muted: #9299a9;
-        }
-
         body {
             font-family: 'DM Sans', sans-serif;
-            background: var(--background);
+            background: var(--ivory);
             color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         /* SIDEBAR */
+
         .sidebar {
-            width: 260px;
+            width: 265px;
             height: 100vh;
             position: fixed;
             top: 0;
             left: 0;
-            background: linear-gradient(160deg, #172b4d, #263f67);
-            color: white;
-            padding: 25px 17px;
+            z-index: 100;
             overflow-y: auto;
-            z-index: 20;
-            box-shadow: 5px 0 25px rgba(23,43,77,.10);
+            padding: 25px 18px;
+            color: white;
+            background:
+                radial-gradient(circle at top right, rgba(217,142,170,.20), transparent 35%),
+                linear-gradient(155deg, #253653, #172741);
+            box-shadow: 8px 0 35px rgba(37,54,83,.09);
         }
 
         .brand {
             text-align: center;
-            padding: 10px 5px 30px;
+            padding: 12px 5px 30px;
             border-bottom: 1px solid rgba(255,255,255,.12);
-            margin-bottom: 25px;
+            margin-bottom: 27px;
         }
 
         .brand-bow {
             font-size: 39px;
-            color: #f3a7c5;
+            margin-bottom: 9px;
+            filter: drop-shadow(0 5px 8px rgba(217,142,170,.25));
         }
 
         .brand h2 {
             font-family: 'Playfair Display', serif;
             font-size: 21px;
-            margin-top: 7px;
+            line-height: 1.35;
+            color: white;
+            font-weight: 600;
         }
 
         .brand h2 span {
-            color: #f3a7c5;
+            color: #e8abc2;
         }
 
         .brand small {
             display: block;
-            color: #c7d0df;
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-top: 9px;
+            margin-top: 10px;
+            color: #c6ccda;
+            font-size: 9px;
+            letter-spacing: 3px;
         }
 
         .menu-title {
-            font-size: 10px;
             color: #aebbd0;
+            font-size: 9px;
             letter-spacing: 2px;
             padding: 10px 13px;
             margin-bottom: 8px;
@@ -88,32 +106,36 @@
         .sidebar a {
             display: flex;
             align-items: center;
-            gap: 13px;
-            padding: 13px 14px;
+            gap: 14px;
+            padding: 14px 14px;
             margin-bottom: 7px;
-            border-radius: 12px;
-            color: #e3e9f2;
-            text-decoration: none;
-            font-size: 13px;
+            border-radius: 13px;
+            color: #e0e6ef;
+            font-size: 12px;
             font-weight: 500;
-            transition: .3s;
+            transition: .3s ease;
         }
 
-        .sidebar a:hover,
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255,255,255,.09);
+            transform: translateX(3px);
+        }
+
         .sidebar a.active {
             color: white;
-            background: linear-gradient(100deg, #df76a1, #f1a3c2);
-            box-shadow: 0 6px 17px rgba(233,133,173,.25);
+            background: linear-gradient(110deg, #c87598, #e4a4bc);
+            box-shadow: 0 7px 20px rgba(217,142,170,.20);
         }
 
         .menu-icon {
             width: 23px;
+            min-width: 23px;
             text-align: center;
-            font-size: 18px;
-            color: #f3a7c5;
+            font-size: 19px;
+            color: #e8abc2;
         }
 
-        .sidebar a:hover .menu-icon,
         .sidebar a.active .menu-icon {
             color: white;
         }
@@ -122,56 +144,58 @@
             margin-top: 45px;
             padding: 20px 12px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.13);
             background: rgba(255,255,255,.06);
-            border-radius: 15px;
+            border-radius: 16px;
         }
 
         .sidebar-note .bow {
-            font-size: 25px;
-            color: #f3a7c5;
+            font-size: 27px;
+            color: #e8abc2;
+            margin-bottom: 8px;
         }
 
         .sidebar-note p {
-            color: #e3e9f2;
-            font-size: 11px;
-            line-height: 1.8;
-            margin-top: 7px;
+            color: #e0e6ef;
+            font-size: 10px;
+            line-height: 1.9;
         }
 
         /* MAIN */
+
         .main {
-            position: relative;
-            z-index: 1;
-            margin-left: 260px;
+            margin-left: 265px;
             min-height: 100vh;
-            padding: 27px 32px;
+            padding: 28px 32px;
+            transition: margin .3s ease;
         }
 
         /* TOPBAR */
+
         .topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 15px;
-            padding: 20px 25px;
+            padding: 19px 24px;
             margin-bottom: 25px;
             background: white;
-            border: 1px solid #f5e4ec;
-            border-radius: 17px;
-            box-shadow: 0 5px 22px rgba(40,45,70,.045);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            box-shadow: var(--shadow);
         }
 
         .topbar h2 {
             font-family: 'Playfair Display', serif;
             color: var(--navy);
-            font-size: 23px;
+            font-size: 24px;
+            font-weight: 600;
         }
 
         .user-info {
             margin-top: 6px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .user-info strong {
@@ -181,115 +205,199 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 14px;
         }
 
         .fashion-decoration {
-            width: 55px;
-            height: 55px;
-            border-radius: 16px;
+            width: 48px;
+            height: 48px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: var(--pink-light);
-            color: var(--pink-dark);
-            font-size: 30px;
+            border-radius: 15px;
+            background: var(--pink-soft);
+            font-size: 25px;
         }
 
         .logout-button {
-            padding: 11px 21px;
-            background: linear-gradient(100deg, #dc709c, #ee9cba);
+            padding: 11px 19px;
+            background: linear-gradient(110deg, #bd6f91, #df9bb5);
             border: none;
-            border-radius: 10px;
+            border-radius: 11px;
             color: white;
             font-family: inherit;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
+            transition: .25s;
+        }
+
+        .logout-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(189,111,145,.25);
         }
 
         /* CONTENT */
+
         .content {
             position: relative;
-            z-index: 2;
-            min-height: 420px;
-            padding: 27px;
+            min-height: 440px;
+            padding: 28px;
             background: white;
-            border: 1px solid #f5e6ed;
-            border-radius: 18px;
-            box-shadow: 0 5px 22px rgba(40,45,70,.045);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
         }
 
         .content a,
         .content button {
             position: relative;
-            z-index: 3;
-            pointer-events: auto;
+            z-index: 2;
+        }
+
+        /* PAGE ANIMATION */
+
+        .content.page-enter {
+            animation: pageEnter .42s ease both;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(13px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* LOADING */
+
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(251,248,245,.78);
+            backdrop-filter: blur(5px);
+        }
+
+        .page-loader.show {
+            display: flex;
+        }
+
+        .loader-card {
+            text-align: center;
+            padding: 27px 35px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            box-shadow: var(--shadow);
+        }
+
+        .loader-bow {
+            font-size: 34px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        .loader-card p {
+            margin-top: 10px;
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(.9); }
+            to { transform: scale(1.1); }
         }
 
         /* FOOTER */
+
         .footer {
             text-align: center;
             padding: 25px 10px;
             color: #a1a2ad;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         .footer span {
             color: var(--pink);
         }
 
-        /* RESPONSIVE */
-        @media(max-width: 850px) {
+        /* MOBILE */
+
+        .mobile-menu-button {
+            display: none;
+            border: none;
+            background: var(--pink-soft);
+            color: var(--navy);
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        @media(max-width: 950px) {
+            .main {
+                padding: 20px;
+            }
+
             .sidebar {
-                width: 220px;
+                width: 235px;
             }
 
             .main {
-                margin-left: 220px;
-                padding: 18px;
+                margin-left: 235px;
             }
         }
 
-        @media(max-width: 600px) {
+        @media(max-width: 650px) {
             .sidebar {
-                width: 72px;
-                padding: 20px 8px;
+                width: 265px;
+                left: -280px;
+                transition: left .3s ease;
             }
 
-            .brand h2,
-            .brand small,
-            .menu-title,
-            .menu-text,
-            .sidebar-note {
-                display: none;
+            .sidebar.open {
+                left: 0;
             }
 
-            .brand {
-                padding-bottom: 20px;
-            }
-
-            .brand-bow {
-                font-size: 30px;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                padding: 14px 5px;
+            .sidebar-overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 90;
+                background: rgba(23,39,65,.45);
             }
 
             .main {
-                margin-left: 72px;
-                padding: 12px;
+                margin-left: 0;
+                padding: 13px;
+            }
+
+            .mobile-menu-button {
+                display: block;
             }
 
             .topbar {
                 padding: 15px;
-                align-items: flex-start;
+                align-items: center;
             }
 
             .topbar h2 {
-                font-size: 17px;
+                font-size: 19px;
+            }
+
+            .user-info {
+                font-size: 10px;
             }
 
             .fashion-decoration {
@@ -297,15 +405,32 @@
             }
 
             .content {
-                padding: 15px;
+                padding: 16px;
+                border-radius: 15px;
+            }
+
+            .logout-button {
+                padding: 10px 12px;
             }
         }
     </style>
+
+    @stack('styles')
 </head>
 
 <body>
 
-<div class="sidebar">
+<div class="page-loader" id="pageLoader">
+    <div class="loader-card">
+        <div class="loader-bow">🎀</div>
+        <p>Menyiapkan halaman...</p>
+    </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
     <div class="brand">
         <div class="brand-bow">🎀</div>
         <h2>Inventaris Toko<br><span>Pakaian</span></h2>
@@ -314,73 +439,252 @@
 
     <div class="menu-title">MENU UTAMA</div>
 
-    <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+    <a href="{{ route('dashboard') }}"
+       data-page-link
+       class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
         <span class="menu-icon">⌂</span>
-        <span class="menu-text">Dashboard</span>
+        <span>Dashboard</span>
     </a>
 
-    <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'active' : '' }}">
+    <a href="{{ route('products.index') }}"
+       data-page-link
+       class="{{ request()->routeIs('products.*') ? 'active' : '' }}">
         <span class="menu-icon">♧</span>
-        <span class="menu-text">Data Barang</span>
+        <span>Data Barang</span>
     </a>
 
-    <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
+    <a href="{{ route('categories.index') }}"
+       data-page-link
+       class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
         <span class="menu-icon">◇</span>
-        <span class="menu-text">Kategori</span>
+        <span>Kategori</span>
     </a>
 
-    <a href="{{ route('locations.index') }}" class="{{ request()->routeIs('locations.*') ? 'active' : '' }}">
+    <a href="{{ route('locations.index') }}"
+       data-page-link
+       class="{{ request()->routeIs('locations.*') ? 'active' : '' }}">
         <span class="menu-icon">⌖</span>
-        <span class="menu-text">Lokasi Penyimpanan</span>
+        <span>Lokasi Penyimpanan</span>
     </a>
 
-    <a href="{{ route('stock-movements.index') }}" class="{{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
+    <a href="{{ route('stock-movements.index') }}"
+       data-page-link
+       class="{{ request()->routeIs('stock-movements.*') ? 'active' : '' }}">
         <span class="menu-icon">⇄</span>
-        <span class="menu-text">Barang Masuk & Keluar</span>
+        <span>Barang Masuk & Keluar</span>
     </a>
 
-    <a href="{{ route('reports.index') }}" class="{{ request()->routeIs('reports.*') ? 'active' : '' }}">
+    <a href="{{ route('reports.index') }}"
+       data-page-link
+       class="{{ request()->routeIs('reports.*') ? 'active' : '' }}">
         <span class="menu-icon">▤</span>
-        <span class="menu-text">Laporan Stok Barang</span>
+        <span>Laporan Stok Barang</span>
     </a>
 
     <div class="sidebar-note">
         <div class="bow">♡</div>
-        <p>Kelola Stok dengan Mudah<br>Toko Pakaian Lebih Teratur</p>
+        <p>
+            Manage Your Inventory<br>
+            With Style & Elegance
+        </p>
     </div>
-</div>
 
-<div class="main">
+</aside>
 
-    <div class="topbar">
-        <div>
-            <h2>@yield('heading', 'Dashboard')</h2>
-            <div class="user-info">
-                Selamat datang di Sistem Informasi Inventaris Toko Pakaian
-                · <strong>{{ ucfirst(Auth::user()->role ?? 'Pengguna') }}</strong>
+<main class="main">
+
+    <header class="topbar">
+
+        <div style="display:flex;align-items:center;gap:13px;">
+
+            <button class="mobile-menu-button"
+                    type="button"
+                    id="mobileMenuButton"
+                    aria-label="Buka menu">
+                ☰
+            </button>
+
+            <div>
+                <h2 id="pageHeading">@yield('heading', 'Dashboard')</h2>
+
+                <div class="user-info">
+                    Selamat datang di Sistem Informasi Inventaris Toko Pakaian
+                    · <strong>{{ ucfirst(Auth::user()->role ?? 'Pengguna') }}</strong>
+                </div>
             </div>
+
         </div>
 
         <div class="topbar-right">
+
             <div class="fashion-decoration">♧</div>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="logout-button">Logout</button>
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
             </form>
+
         </div>
-    </div>
 
-    <div class="content">
+    </header>
+
+    <section class="content page-enter" id="pageContent">
         @yield('content')
-    </div>
+    </section>
 
-    <div class="footer">
+    <footer class="footer">
         © 2026 Sistem Informasi Inventaris Barang
         <span>♡</span> Toko Pakaian
-    </div>
+    </footer>
 
-</div>
+</main>
+
+<script>
+    const pageContent = document.getElementById('pageContent');
+    const pageLoader = document.getElementById('pageLoader');
+    const pageHeading = document.getElementById('pageHeading');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+
+    function showLoader(show) {
+        pageLoader.classList.toggle('show', show);
+    }
+
+    function closeMobileMenu() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+    }
+
+    mobileMenuButton.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('show');
+    });
+
+    sidebarOverlay.addEventListener('click', closeMobileMenu);
+
+    function updateActiveMenu(url) {
+        const currentUrl = new URL(url, window.location.origin);
+
+        document.querySelectorAll('[data-page-link]').forEach(function(link) {
+            const linkUrl = new URL(link.href, window.location.origin);
+
+            const active =
+                linkUrl.pathname === currentUrl.pathname ||
+                (linkUrl.pathname === '/products' &&
+                 currentUrl.pathname.startsWith('/products/'));
+
+            link.classList.toggle('active', active);
+        });
+    }
+
+    function runInsertedScripts(container) {
+        container.querySelectorAll('script').forEach(function(oldScript) {
+            const newScript = document.createElement('script');
+
+            Array.from(oldScript.attributes).forEach(function(attribute) {
+                newScript.setAttribute(attribute.name, attribute.value);
+            });
+
+            newScript.textContent = oldScript.textContent;
+
+            oldScript.replaceWith(newScript);
+        });
+    }
+
+    async function loadPage(url, addHistory = true) {
+        showLoader(true);
+        closeMobileMenu();
+
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'text/html'
+                },
+                credentials: 'same-origin'
+            });
+
+            if (!response.ok) {
+                window.location.href = url;
+                return;
+            }
+
+            const html = await response.text();
+            const parser = new DOMParser();
+            const documentPage = parser.parseFromString(html, 'text/html');
+
+            const newContent = documentPage.querySelector('#pageContent');
+            const newHeading = documentPage.querySelector('#pageHeading');
+
+            if (!newContent) {
+                window.location.href = url;
+                return;
+            }
+
+            pageContent.innerHTML = newContent.innerHTML;
+
+            if (newHeading) {
+                pageHeading.textContent = newHeading.textContent;
+            }
+
+            if (documentPage.title) {
+                document.title = documentPage.title;
+            }
+
+            if (addHistory) {
+                window.history.pushState({ url: url }, '', url);
+            }
+
+            updateActiveMenu(url);
+
+            pageContent.classList.remove('page-enter');
+            void pageContent.offsetWidth;
+            pageContent.classList.add('page-enter');
+
+            runInsertedScripts(pageContent);
+
+        } catch (error) {
+            console.error('Gagal memuat halaman:', error);
+            window.location.href = url;
+        } finally {
+            showLoader(false);
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        const link = event.target.closest('a[data-page-link]');
+
+        if (!link) return;
+
+        if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey ||
+            link.target === '_blank' ||
+            link.hasAttribute('download')
+        ) {
+            return;
+        }
+
+        const url = new URL(link.href, window.location.origin);
+
+        if (url.origin !== window.location.origin) return;
+
+        event.preventDefault();
+        loadPage(url.href);
+    });
+
+    window.addEventListener('popstate', function() {
+        loadPage(window.location.href, false);
+    });
+</script>
+
+@stack('scripts')
 
 </body>
 </html>

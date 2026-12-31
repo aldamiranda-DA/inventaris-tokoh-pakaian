@@ -8,12 +8,16 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\ReportController;
 
-// Halaman utama
+// HALAMAN WELCOME
 Route::get('/', function () {
-    return redirect()->route('login');
-});
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
 
-// Login
+    return view('welcome');
+})->name('welcome');
+
+// LOGIN
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->middleware('guest')
     ->name('login');
@@ -22,33 +26,36 @@ Route::post('/login', [AuthController::class, 'login'])
     ->middleware('guest')
     ->name('login.process');
 
-// Halaman setelah login
+// HALAMAN SETELAH LOGIN
 Route::middleware('auth')->group(function () {
 
+    // DASHBOARD
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // Data barang
+    // DATA BARANG
     Route::get('/products', [ProductController::class, 'index'])
         ->name('products.index');
 
-    // Khusus Admin
+    // KHUSUS ADMIN
     Route::middleware('role:admin')->group(function () {
 
         Route::resource('products', ProductController::class)
             ->except(['index', 'show']);
 
+        // KATEGORI
         Route::resource('categories', CategoryController::class);
 
+        // LOKASI
         Route::resource('locations', LocationController::class);
     });
 
-    // Detail barang (diletakkan setelah route create)
+    // DETAIL BARANG
     Route::get('/products/{product}', [ProductController::class, 'show'])
         ->name('products.show');
 
-    // Barang masuk dan keluar
+    // BARANG MASUK DAN KELUAR
     Route::get('/stock-movements', [StockMovementController::class, 'index'])
         ->name('stock-movements.index');
 
@@ -58,11 +65,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/stock-movements', [StockMovementController::class, 'store'])
         ->name('stock-movements.store');
 
-    // Laporan
+    // LAPORAN STOK
     Route::get('/reports', [ReportController::class, 'index'])
         ->name('reports.index');
 
-    // Logout
+    // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 });

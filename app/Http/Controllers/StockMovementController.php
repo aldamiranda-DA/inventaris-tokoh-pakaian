@@ -41,7 +41,7 @@ class StockMovementController extends Controller
             if ($validated['type'] === 'masuk') {
                 $product->increment('stock', $validated['quantity']);
             } else {
-                if ($product->stock < $validated['quantity']) {
+                if (! \App\Support\AturanStok::cukup((int) $product->stock, (int) $validated['quantity'])) {
                     throw ValidationException::withMessages([
                         'quantity' => 'Stok barang tidak mencukupi.',
                     ]);
